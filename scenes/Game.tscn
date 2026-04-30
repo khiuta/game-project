@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccuic6ckxli36"]
 
-[ext_resource type="PackedScene" uid="uid://dxtyjm4c4o3mf" path="res://scenes/player.tscn" id="1_ibkli"]
-[ext_resource type="PackedScene" uid="uid://6v1ak5x6balc" path="res://scenes/turret.tscn" id="2_qbsmt"]
+[ext_resource type="PackedScene" uid="uid://dxtyjm4c4o3mf" path="res://scenes/Player/player.tscn" id="1_ibkli"]
+[ext_resource type="PackedScene" uid="uid://eay5p1agvdde" path="res://scenes/Turrets/turret2.tscn" id="3_cpr0p"]
 
 [node name="Game" type="Node2D" unique_id=319630622]
 
@@ -13,5 +13,5 @@ position = Vector2(1, 1)
 zoom = Vector2(2, 2)
 limit_smoothed = true
 
-[node name="Turret" parent="." unique_id=1961659371 instance=ExtResource("2_qbsmt")]
-position = Vector2(-49, 5)
+[node name="BaseTurret" parent="." unique_id=2067230043 instance=ExtResource("3_cpr0p")]
+position = Vector2(122, 34)

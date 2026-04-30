@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d0nfpkr7ujggr"]
+
+[ext_resource type="Script" uid="uid://bn2a726cjv6ge" path="res://scenes/Turrets/Base Turret/base_turret.gd" id="1_gm63k"]
+[ext_resource type="Script" uid="uid://bae8lkmy3xh3e" path="res://scenes/States/state_machine.gd" id="2_piqjp"]
+[ext_resource type="Script" uid="uid://sd2ec4lmckra" path="res://scenes/States/Turret states/TurretIdle.gd" id="3_0j1rn"]
+[ext_resource type="Script" uid="uid://b8rsc83xyhf0h" path="res://scenes/States/Turret states/TurretDetected.gd" id="4_ex7wv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3o74t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w2wg2"]
+
+[node name="BaseTurret" type="Node2D" unique_id=2067230043]
+script = ExtResource("1_gm63k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1926410795]
+sprite_frames = SubResource("SpriteFrames_3o74t")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1900191964]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=61408681]
+shape = SubResource("CircleShape2D_w2wg2")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=51650255]
+
+[node name="State Machine" type="Node" parent="." unique_id=215097981 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_piqjp")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="State Machine" unique_id=1132527695 node_paths=PackedStringArray("turret")]
+script = ExtResource("3_0j1rn")
+turret = NodePath("../..")
+
+[node name="Detected" type="Node" parent="State Machine" unique_id=60231565]
+script = ExtResource("4_ex7wv")
+
+[connection signal="body_entered" from="Area2D" to="State Machine/Idle" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="State Machine/Detected" method="_on_area_2d_body_exited"]

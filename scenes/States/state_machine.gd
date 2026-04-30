@@ -12,9 +12,12 @@ func _ready():
 			child.Transitioned.connect(on_child_transition)
 			
 	if initial_state:
-		initial_state.Enter()
-		current_state = initial_state
+		call_deferred("initialize_initial_state")
 			
+func initialize_initial_state():
+	initial_state.Enter()
+	current_state = initial_state
+
 func _process(delta):
 	if current_state:
 		current_state.Update(delta)

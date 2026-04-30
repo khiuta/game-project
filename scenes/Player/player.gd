@@ -6,7 +6,7 @@ class_name Player
 @export var speed : float = 100.0
 
 # controls the sprite prior to the currently played sprite
-var previous_sprite : String = "walk_down"
+var previous_direction : Vector2 = Vector2(0, 1) # facing down
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()

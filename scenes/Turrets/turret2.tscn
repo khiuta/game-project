@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://eay5p1agvdde"]
+
+[ext_resource type="PackedScene" uid="uid://d0nfpkr7ujggr" path="res://scenes/Turrets/Base Turret/base_turret.tscn" id="1_ihxlw"]
+[ext_resource type="Script" uid="uid://b12u5pm85iyka" path="res://scenes/Turrets/turret_2.gd" id="2_0iej0"]
+[ext_resource type="Texture2D" uid="uid://esdn2jx4afj3" path="res://assets/ground_shaker_asset/Camo/Weapons/turret_01_mk1.png" id="2_4k45a"]
+[ext_resource type="PackedScene" uid="uid://dd51xjmgs1sb3" path="res://scenes/Projectiles/bullet.tscn" id="3_0iej0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0iej0"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wy5bv"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0jds"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uljct"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n5xa"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3mpa"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsm7k"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjap3"]
+atlas = ExtResource("2_4k45a")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2r5i8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0iej0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wy5bv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0jds")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uljct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n5xa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3mpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsm7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjap3")
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="BaseTurret" unique_id=2067230043 instance=ExtResource("1_ihxlw")]
+script = ExtResource("2_0iej0")
+turret_range = 200.0
+fire_rate = 120
+bullet_scene = ExtResource("3_0iej0")
+max_ammo = 100
+ammo_per_shot = 2
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1926410795]
+sprite_frames = SubResource("SpriteFrames_2r5i8")
+frame = 7
+frame_progress = 1.0
+
+[node name="Muzzle" parent="." index="2" unique_id=51650255]
+position = Vector2(0, -40)
+
+[node name="Detected" parent="State Machine" parent_id_path=PackedInt32Array(215097981) index="1" unique_id=60231565 node_paths=PackedStringArray("turret")]
+turret = NodePath("../..")
